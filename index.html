@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#35102f">
+<title>For You, Gesare ♥️</title>
+
+<style>
+:root {
+  --plum: #32102f;
+  --purple: #633b78;
+  --burgundy: #641b3b;
+  --rose: #e8bfd1;
+  --cream: #fff8fc;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--cream);
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(35,10,39,.78),
+      rgba(80,18,54,.72)
+    ),
+    url('images/graduation-background.png')
+    center/cover fixed no-repeat,
+    var(--plum);
+}
+
+.overlay {
+  min-height: 100vh;
+  padding: 28px 16px 60px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 18px 28px;
+}
+
+.kicker {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #f0c9dc;
+  font: 12px Arial, sans-serif;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 8vw, 4.8rem);
+  line-height: 1.05;
+  margin: 18px 0 10px;
+  color: #fff;
+}
+
+.hero p {
+  color: #f5dce8;
+  font-size: 1.1rem;
+}
+
+.card {
+  background: rgba(31,10,34,.77);
+  border: 1px solid rgba(255,220,238,.25);
+  border-radius: 24px;
+  padding: clamp(22px,5vw,48px);
+  box-shadow: 0 20px 65px #16071680;
+  backdrop-filter: blur(8px);
+}
+
+.message {
+  font-size: clamp(1.05rem,2.5vw,1.25rem);
+  line-height: 1.9;
+}
+
+.message p { margin: 0 0 17px; }
+
+.signature {
+  color: #f4c6db;
+  font-size: 1.25rem;
+  text-align: right;
+  margin-top: 26px;
+}
+
+.divider {
+  text-align: center;
+  color: #e8bfd1;
+  letter-spacing: 8px;
+  margin: 30px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin: 48px 0 10px;
+}
+
+.section-sub {
+  text-align: center;
+  color: #f0d5e3;
+  margin: 0 0 22px;
+  font: 14px Arial, sans-serif;
+}
+
+.slideshow {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #180d1d;
+  border: 1px solid #b987a6;
+  box-shadow: 0 18px 45px #12081288;
+}
+
+.slide {
+  display: none;
+  position: relative;
+}
+
+.slide.active {
+  display: block;
+  animation: fade .7s ease;
+}
+
+.slide img {
+  width: 100%;
+  height: min(72vh,680px);
+  object-fit: contain;
+  display: block;
+  background: #130d17;
+}
+
+.caption {
+  padding: 14px 18px;
+  text-align: center;
+  background: linear-gradient(
+    90deg,
+    var(--burgundy),
+    var(--purple)
+  );
+  font: 14px Arial, sans-serif;
+}
+
+@keyframes fade {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 17px 0;
+}
+
+button {
+  border: 1px solid #e7bdd2;
+  background: linear-gradient(120deg,#693b7c,#721d43);
+  color: white;
+  padding: 12px 19px;
+  border-radius: 999px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.15); }
+
+#counter {
+  font: 14px Arial, sans-serif;
+  color: #f2d6e4;
+  min-width: 55px;
+  text-align: center;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 12px auto 35px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  background: #a77b9c;
+}
+
+.dot.active {
+  background: #ffe2ef;
+  transform: scale(1.35);
+}
+
+.music {
+  text-align: center;
+  margin: 30px auto 0;
+}
+
+.music small {
+  display: block;
+  color: #e8c9d9;
+  margin-top: 9px;
+  font: 12px Arial, sans-serif;
+}
+
+footer {
+  text-align: center;
+  color: #e8bfd1;
+  margin: 45px 0 0;
+  font-size: 1rem;
+}
+
+@media(max-width:600px) {
+  .overlay { padding: 10px 12px 40px; }
+  .hero { padding-top: 35px; }
+  .slide img { height: 62vh; }
+  .controls { gap: 8px; }
+  button { padding: 11px 14px; }
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+<main>
+
+<header class="hero">
+  <div class="kicker">A little celebration of you</div>
+  <h1>Happy New Month,<br>My Love ♥️</h1>
+  <p>To the girl whose journey deserves to be celebrated. 🎓✨</p>
+</header>
+
+<section class="card message" aria-label="A message for you">
+
+<p>Hey love♥️</p>
+
+<p>
+I just wanted to wish you Happy New month and congratulations
+on your forth coming graduation. You finally made it despite
+the ups and downs. 🥹🎓
+</p>
+
+<p>
+I'm so happy to see you achieve this milestone. With graduation
+only 10 days away, I thought I'd make this period memorable
+for you. 💜
+</p>
+
+<p>
+Never forget who you are. This ain't no small feat.
+You have accomplished something many can only dream of.
+Cherish every moment of this. 🌟
+</p>
+
+<p>
+This is the beginning of greater things to come.
+I can already see <strong>Dr. Gesare Hamnet loading.....</strong>
+🩺👩🏽‍⚕️
+</p>
+
+<p>
+Congratulations once again, Hot stuff♥️,
+I'm so proud of you. 🥂🎉
+</p>
+
+<div class="signature">Always cheering you on. 💜</div>
+</section>
+
+<div class="divider">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<h2 class="section-title">Look how far you've come 📸</h2>
+<p class="section-sub">
+Every chapter brought you closer to this moment.
+</p>
+
+<section class="slideshow" aria-label="Your memories slideshow">
+
+<div class="slide active">
+<img src="images/1000187485.jpg" alt="School days memory">
+<div class="caption">The journey began with a dream 🎒</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187481.jpg" alt="Early training memory">
+<div class="caption">One step at a time 💫</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187468.jpg" alt="A personal memory">
+<div class="caption">Growing, learning and becoming 🌱</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187470.jpg" alt="A special memory">
+<div class="caption">Beautiful moments along the way ❤️</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187476.jpg" alt="A happy memory">
+<div class="caption">The smile says it all 😊</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187479.jpg" alt="Friends together">
+<div class="caption">The people and memories that made it sweeter 🫶🏽</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187480.jpg" alt="A day out">
+<div class="caption">Making memories beyond the books 🌸</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187478.jpg" alt="A special day">
+<div class="caption">Confidence, grace and growth ✨</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187482.jpg" alt="A joyful moment">
+<div class="caption">Look at the woman you've become 💜</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187477.jpg" alt="A cherished memory">
+<div class="caption">And this is only the beginning 🥂</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187486.jpg" alt="A graduation memory">
+<div class="caption">The love and support that carried you here ❤️</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187472.jpg" alt="Speaking at a celebration">
+<div class="caption">Finding your voice and owning your moment 🎤</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187474.jpg" alt="A joyful day">
+<div class="caption">Taking time to enjoy the journey 🌊</div>
+</div>
+
+<div class="slide">
+<img src="images/1000187475.jpg" alt="A beautiful portrait">
+<div class="caption">A beautiful soul, with an even brighter future ✨</div>
+</div>
+
+</section>
+
+<div class="controls">
+<button id="prev" type="button">❮ Back</button>
+<span id="counter">1 / 14</span>
+<button id="next" type="button">Next ❯</button>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<div class="music">
+<button id="musicBtn" type="button">
+♫ Play a little melody
+</button>
+<small>
+Tap to play or pause a gentle original piano-style melody.
+Your browser may require a tap before music can start.
+</small>
+</div>
+
+<footer>
+Here's to the next chapter, Dr. Gesare. 🎓💜
+</footer>
+
+</main>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const counter = document.getElementById('counter');
+const dotsBox = document.getElementById('dots');
+
+let current = 0;
+let timer;
+
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot' + (i === 0 ? ' active' : '');
+  b.setAttribute('aria-label', 'Show photo ' + (i + 1));
+  b.addEventListener('click', () => show(i, true));
+  dotsBox.appendChild(b);
+});
+
+const dots = [...dotsBox.children];
+
+function show(n, reset = false) {
+  current = (n + slides.length) % slides.length;
+
+  slides.forEach((s, i) =>
+    s.classList.toggle('active', i === current)
+  );
+
+  dots.forEach((d, i) =>
+    d.classList.toggle('active', i === current)
+  );
+
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+
+  if (reset) restart();
+}
+
+function restart() {
+  clearInterval(timer);
+  timer = setInterval(() => show(current + 1), 5000);
+}
+
+document.getElementById('prev').addEventListener(
+  'click', () => show(current - 1, true)
+);
+
+document.getElementById('next').addEventListener(
+  'click', () => show(current + 1, true)
+);
+
+restart();
+
+// Original gentle melody generated locally using Web Audio.
+let audioCtx = null;
+let playing = false;
+let melodyTimer = null;
+let noteIndex = 0;
+
+const notes = [
+  261.63,329.63,392.00,329.63,
+  293.66,349.23,440.00,392.00,
+  261.63,329.63,392.00,523.25,
+  440.00,392.00,349.23,329.63
+];
+
+function playNote(freq, start, duration) {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.11, start + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(start);
+  osc.stop(start + duration + 0.03);
+}
+
+function melodyStep() {
+  if (!playing) return;
+
+  const now = audioCtx.currentTime;
+  const f = notes[noteIndex % notes.length];
+
+  playNote(f, now, 0.75);
+
+  if (noteIndex % 4 === 0) {
+    playNote(f / 2, now, 1.1);
+  }
+
+  noteIndex++;
+}
+
+const musicBtn = document.getElementById('musicBtn');
+
+musicBtn.addEventListener('click', async () => {
+  if (!audioCtx) {
+    audioCtx = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+  }
+
+  if (audioCtx.state === 'suspended') {
+    await audioCtx.resume();
+  }
+
+  playing = !playing;
+
+  if (playing) {
+    melodyStep();
+    melodyTimer = setInterval(melodyStep, 650);
+    musicBtn.textContent = 'Ⅱ Pause melody';
+  } else {
+    clearInterval(melodyTimer);
+    musicBtn.textContent = '♫ Play a little melody';
+  }
+});
+</script>
+
+</body>
+</html>
